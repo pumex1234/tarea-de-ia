@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IA — Entornos Complejos | Jose Puma</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0f1e3d;
+      --blue: #1a3a6e;
+      --accent: #3d7ff5;
+      --gold: #f0a500;
+      --light: #e8edf7;
+      --white: #ffffff;
+      --gray: #6b7a99;
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --border: #d0d9f0;
+      --text: #1a2340;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #0a1628 0%, #1a3a6e 50%, #0f2d5e 100%);
+      color: white;
+      padding: 80px 40px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(61,127,245,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold), var(--accent), var(--gold));
+    }
+    .hero-inner { max-width: 900px; margin: 0 auto; position: relative; z-index: 1; }
+    .university-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 30px;
+      padding: 6px 20px;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      color: var(--gold);
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 36px;
+      max-width: 600px;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .meta-item {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+    .meta-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold); margin-bottom: 4px; }
+    .meta-value { font-size: 0.95rem; font-weight: 500; color: white; }
+
+    /* NAV */
+    .nav-bar {
+      background: white;
+      border-bottom: 2px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    }
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+    }
+    .nav-link {
+      padding: 16px 22px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--gray);
+      text-decoration: none;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* MAIN */
+    main { max-width: 900px; margin: 0 auto; padding: 48px 24px 80px; }
+
+    /* SECTION */
+    .section { margin-bottom: 64px; }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .section-num {
+      width: 48px;
+      height: 48px;
+      background: var(--navy);
+      color: white;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .section-desc {
+      font-size: 1rem;
+      color: var(--gray);
+      margin-top: 2px;
+    }
+
+    /* CASE BOX */
+    .case-box {
+      background: linear-gradient(135deg, #1a3a6e, #0f1e3d);
+      border-radius: 16px;
+      padding: 28px 32px;
+      color: white;
+      margin-bottom: 28px;
+    }
+    .case-box h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 12px; color: var(--gold); }
+    .case-box p { font-size: 0.95rem; line-height: 1.7; color: rgba(255,255,255,0.85); }
+
+    /* PROBLEM CARDS */
+    .problems-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 32px; }
+    @media (max-width: 600px) { .problems-grid { grid-template-columns: 1fr; } }
+    .problem-card {
+      background: white;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 22px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .problem-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
+    .problem-num { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
+    .problem-title { font-weight: 600; font-size: 1rem; color: var(--navy); margin-bottom: 8px; }
+    .problem-algo {
+      display: inline-block;
+      background: var(--light);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 3px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .problem-desc { font-size: 0.88rem; color: var(--gray); line-height: 1.6; }
+
+    /* MODEL TABLE */
+    .model-table { width: 100%; border-collapse: collapse; margin: 20px 0; border-radius: 12px; overflow: hidden; }
+    .model-table th {
+      background: var(--navy);
+      color: white;
+      padding: 12px 16px;
+      font-size: 0.85rem;
+      text-align: left;
+      font-weight: 600;
+    }
+    .model-table td {
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .model-table tr:nth-child(even) td { background: var(--light); }
+    .model-table td:first-child { font-weight: 600; color: var(--blue); width: 30%; }
+
+    /* STEPS */
+    .steps { margin: 20px 0; }
+    .step {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+      align-items: flex-start;
+    }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .step-text { font-size: 0.95rem; color: var(--text); line-height: 1.6; }
+
+    /* PLAN TREE */
+    .plan-tree {
+      background: var(--navy);
+      border-radius: 12px;
+      padding: 24px 28px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: #a8c4f0;
+      line-height: 2;
+      overflow-x: auto;
+      margin: 20px 0;
+    }
+    .plan-tree .t-action { color: #7dd3fc; }
+    .plan-tree .t-result { color: #86efac; }
+    .plan-tree .t-fail { color: #fca5a5; }
+    .plan-tree .t-node { color: var(--gold); font-weight: 600; }
+
+    /* BELIEF STATE */
+    .belief-bars { margin: 20px 0; }
+    .belief-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .belief-label { font-size: 0.88rem; font-family: 'JetBrains Mono', monospace; color: var(--navy); width: 90px; flex-shrink: 0; }
+    .belief-bar-wrap { flex: 1; background: var(--light); border-radius: 6px; height: 28px; overflow: hidden; }
+    .belief-bar { height: 100%; border-radius: 6px; display: flex; align-items: center; padding-left: 10px; font-size: 0.82rem; font-weight: 600; color: white; transition: width 0.8s ease; }
+    .belief-pct { font-size: 0.88rem; font-weight: 600; color: var(--navy); width: 42px; text-align: right; }
+
+    /* HIGHLIGHT BOX */
+    .highlight {
+      background: linear-gradient(135deg, #e8f0ff, #f0f4ff);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      padding: 18px 22px;
+      margin: 20px 0;
+      font-size: 0.95rem;
+      color: var(--navy);
+      font-style: italic;
+    }
+
+    /* COMPARISON TABLE */
+    .compare-table { width: 100%; border-collapse: collapse; border-radius: 12px; overflow: hidden; margin: 24px 0; }
+    .compare-table th {
+      background: var(--navy);
+      color: white;
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      text-align: left;
+    }
+    .compare-table td {
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .compare-table tr:nth-child(even) td { background: #f7f9ff; }
+    .compare-table td:first-child { font-weight: 600; color: var(--navy); }
+    .algo-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* CONCLUSION */
+    .conclusion-box {
+      background: linear-gradient(135deg, #0a1628, #1a3a6e);
+      border-radius: 20px;
+      padding: 40px;
+      color: white;
+      text-align: center;
+    }
+    .conclusion-box h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      color: var(--gold);
+    }
+    .conclusion-box p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.85);
+      max-width: 700px;
+      margin: 0 auto 20px;
+    }
+    .conclusion-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+    .pill {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 30px;
+      padding: 8px 18px;
+      font-size: 0.85rem;
+      color: white;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 24px;
+      font-size: 0.85rem;
+    }
+    footer span { color: var(--gold); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .section { animation: fadeUp 0.5s ease both; }
+    .section:nth-child(1) { animation-delay: 0.1s; }
+    .section:nth-child(2) { animation-delay: 0.2s; }
+    .section:nth-child(3) { animation-delay: 0.3s; }
+    .section:nth-child(4) { animation-delay: 0.4s; }
+    .section:nth-child(5) { animation-delay: 0.5s; }
+    .section:nth-child(6) { animation-delay: 0.6s; }
+    .section:nth-child(7) { animation-delay: 0.7s; }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="university-badge">UNSAAC — Inteligencia Artificial</div>
+    <h1>Solución Inteligente para un<br><span>Entorno Complejo</span></h1>
+    <p class="hero-sub">Análisis y resolución de cuatro tipos de problemas de IA aplicados a un sistema de logística y automatización.</p>
+    <div class="meta-grid">
+      <div class="meta-item">
+        <div class="meta-label">Alumno</div>
+        <div class="meta-value">Jose Francisco Puma Potocino</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Código</div>
+        <div class="meta-value">164248</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Docente</div>
+        <div class="meta-value">Jisbaj Gamarra Salas</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Curso</div>
+        <div class="meta-value">Inteligencia Artificial — 2025</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <a href="#caso" class="nav-link">Caso</a>
+    <a href="#parte1" class="nav-link">Búsqueda Local</a>
+    <a href="#parte2" class="nav-link">Espacio Continuo</a>
+    <a href="#parte3" class="nav-link">No Determinista</a>
+    <a href="#parte4" class="nav-link">Obs. Parcial</a>
+    <a href="#comparacion" class="nav-link">Comparación</a>
+    <a href="#conclusion" class="nav-link">Conclusión</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- CASO -->
+  <section class="section" id="caso">
+    <div class="section-header">
+      <div class="section-num">00</div>
+      <div>
+        <div class="section-title">Descripción del Caso</div>
+        <div class="section-desc">Contexto del problema a resolver</div>
+      </div>
+    </div>
+    <div class="case-box">
+      <h3>La Empresa de Logística</h3>
+      <p>Una empresa de logística y automatización quiere implementar un sistema inteligente para operar en una red de distribución entre ciudades y dentro de un almacén automatizado. El sistema debe resolver cuatro situaciones distintas, cada una con características propias que exigen un algoritmo diferente.</p>
+    </div>
+    <div class="problems-grid">
+      <div class="problem-card">
+        <div class="problem-num">PROBLEMA 01</div>
+        <div class="problem-title">Optimizar rutas entre ciudades</div>
+        <div class="problem-algo">Temple Simulado</div>
+        <div class="problem-desc">Buscar recorridos cada vez mejores sin explorar todas las combinaciones posibles.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">PROBLEMA 02</div>
+        <div class="problem-title">Ubicar puntos de recarga</div>
+        <div class="problem-algo">Gradiente</div>
+        <div class="problem-desc">Decidir coordenadas exactas de puntos de servicio en valores continuos del mapa.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">PROBLEMA 03</div>
+        <div class="problem-title">Controlar robot con fallos</div>
+        <div class="problem-algo">Plan AND-OR</div>
+        <div class="problem-desc">Acciones que pueden fallar o producir distintos resultados en el almacén.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">PROBLEMA 04</div>
+        <div class="problem-title">Robot con sensores limitados</div>
+        <div class="problem-algo">Estado de Creencia</div>
+        <div class="problem-desc">El robot no sabe exactamente dónde está y debe razonar con información parcial.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTE 1 -->
+  <section class="section" id="parte1">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div>
+        <div class="section-title">Optimización y Búsqueda Local</div>
+        <div class="section-desc">Temple Simulado para optimizar rutas entre ciudades</div>
+      </div>
+    </div>
+
+    <table class="model-table">
+      <tr><th>Componente</th><th>Descripción</th></tr>
+      <tr><td>Estado</td><td>Ruta actual: Lima → Cusco → Arequipa → Puno</td></tr>
+      <tr><td>Acciones</td><td>Intercambiar el orden de dos ciudades en la ruta</td></tr>
+      <tr><td>Objetivo</td><td>Minimizar la distancia total recorrida</td></tr>
+      <tr><td>Dificultad</td><td>Máximos locales: la solución se atasca sin llegar al óptimo global</td></tr>
+    </table>
+
+    <h3 style="font-size:1.1rem; color:var(--navy); margin: 24px 0 16px;">Algoritmo elegido: Temple Simulado — paso a paso</h3>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-text">Ruta inicial aleatoria: Lima → Cusco → Arequipa → Puno (1,200 km)</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">Se genera ruta vecina intercambiando ciudades: Lima → Arequipa → Cusco → Puno (1,050 km)</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">La nueva ruta es más corta → se acepta automáticamente ✓</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text">Si fuera más larga → se acepta con probabilidad P = e^(-ΔE/T) para escapar de máximos locales</div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-text">La temperatura T disminuye gradualmente → cada vez más exigente</div></div>
+      <div class="step"><div class="step-num">6</div><div class="step-text">El proceso repite hasta convergencia en la mejor ruta encontrada</div></div>
+    </div>
+    <div class="highlight">
+      "El ascenso de colina se queda atascado porque solo acepta mejoras. El temple simulado es más robusto porque temporalmente acepta soluciones peores para explorar mejor el espacio y encontrar el óptimo global."
+    </div>
+  </section>
+
+  <!-- PARTE 2 -->
+  <section class="section" id="parte2">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div>
+        <div class="section-title">Búsqueda en Espacios Continuos</div>
+        <div class="section-desc">Aproximación por gradiente para ubicar puntos de recarga</div>
+      </div>
+    </div>
+
+    <table class="model-table">
+      <tr><th>Componente</th><th>Descripción</th></tr>
+      <tr><td>Estado</td><td>Coordenadas reales (x, y) del punto de recarga en el mapa</td></tr>
+      <tr><td>Acciones</td><td>Mover el punto en cualquier dirección y distancia</td></tr>
+      <tr><td>Objetivo</td><td>Maximizar la cobertura de zonas del almacén</td></tr>
+      <tr><td>Dificultad</td><td>Espacio continuo: infinitas posiciones posibles</td></tr>
+    </table>
+
+    <div class="highlight">
+      <strong>¿Por qué ya no es un espacio discreto?</strong><br>
+      En un espacio discreto las posiciones son cuadrículas fijas como (fila 1, columna 3). Aquí las coordenadas son valores reales: (3.7, 8.2), (3.712, 8.195)... con infinitas posibilidades. No se puede listar todos los estados ni usar búsqueda tradicional.
+    </div>
+
+    <h3 style="font-size:1.1rem; color:var(--navy); margin: 24px 0 16px;">Aproximación por gradiente — paso a paso</h3>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-text">Posición inicial del punto de recarga: (5.0, 5.0)</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">Se evalúa la función de cobertura f(x,y) en la posición actual</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Se calcula el gradiente ∇f que indica la dirección de mayor mejora</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text">Se mueve el punto: (x_new, y_new) = (x + α·∂f/∂x, y + α·∂f/∂y)</div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-text">Se repite hasta que el gradiente ≈ 0 (convergencia al óptimo)</div></div>
+    </div>
+  </section>
+
+  <!-- PARTE 3 -->
+  <section class="section" id="parte3">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div>
+        <div class="section-title">Acciones No Deterministas</div>
+        <div class="section-desc">Plan condicional con árbol AND-OR para el robot de almacén</div>
+      </div>
+    </div>
+
+    <table class="model-table">
+      <tr><th>Componente</th><th>Descripción</th></tr>
+      <tr><td>Estado</td><td>Posición del robot y estado de puertas del almacén</td></tr>
+      <tr><td>Acciones</td><td>Moverse, intentar abrir puerta, recoger paquete</td></tr>
+      <tr><td>Objetivo</td><td>Transportar el paquete del punto A al destino B</td></tr>
+      <tr><td>Dificultad</td><td>No determinismo: la misma acción puede producir resultados distintos</td></tr>
+    </table>
+
+    <h3 style="font-size:1.1rem; color:var(--navy); margin: 24px 0 12px;">Plan ramificado AND-OR del robot:</h3>
+    <div class="plan-tree">
+<span class="t-action">Robot → ir hacia la puerta del almacén</span>
+<span class="t-action">  └→ intentar abrir puerta</span>
+<span class="t-node">       [Nodo OR — dos posibles resultados]</span>
+<span class="t-result">       ├─ CASO A: puerta se abre</span>
+<span class="t-result">       │    └→ entrar al almacén → recoger paquete → ir al destino ✓</span>
+<span class="t-fail">       └─ CASO B: puerta NO se abre</span>
+<span class="t-fail">            └→ segundo intento</span>
+<span class="t-node">                 [Nodo OR]</span>
+<span class="t-result">                 ├─ CASO B1: abre en segundo intento → entrar → entregar ✓</span>
+<span class="t-fail">                 └─ CASO B2: sigue cerrada</span>
+<span class="t-node">                       [Nodo AND — ambas deben ocurrir]</span>
+<span class="t-action">                       ├─ notificar al operador</span>
+<span class="t-action">                       └─ esperar respuesta (máx. 5 min)</span>
+<span class="t-result">                             ├─ operador abre → continuar misión ✓</span>
+<span class="t-fail">                             └─ sin respuesta → abortar y reportar</span>
+    </div>
+    <div class="highlight">
+      "En entornos no deterministas no podemos asumir que todo saldrá perfecto. El árbol AND-OR diseña un plan que tiene respuesta para <strong>cada cosa que pueda pasar</strong>. Una secuencia fija falla en la primera acción inesperada."
+    </div>
+  </section>
+
+  <!-- PARTE 4 -->
+  <section class="section" id="parte4">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div>
+        <div class="section-title">Entornos Parcialmente Observables</div>
+        <div class="section-desc">Búsqueda en espacio de creencias para robot con sensores limitados</div>
+      </div>
+    </div>
+
+    <table class="model-table">
+      <tr><th>Componente</th><th>Descripción</th></tr>
+      <tr><td>Estado</td><td>Posición real del robot (desconocida para él mismo)</td></tr>
+      <tr><td>Acciones</td><td>Moverse, girar, activar sensores de proximidad</td></tr>
+      <tr><td>Objetivo</td><td>Navegar hasta el punto de entrega del paquete</td></tr>
+      <tr><td>Dificultad</td><td>Sensores limitados: el robot no sabe exactamente dónde está</td></tr>
+    </table>
+
+    <h3 style="font-size:1.1rem; color:var(--navy); margin: 24px 0 12px;">Estado de Creencia inicial del robot:</h3>
+    <div class="belief-bars">
+      <div class="belief-row">
+        <div class="belief-label">Pos. (3,4)</div>
+        <div class="belief-bar-wrap">
+          <div class="belief-bar" style="width:45%; background: linear-gradient(90deg, #1a3a6e, #3d7ff5);">45%</div>
+        </div>
+        <div class="belief-pct">45%</div>
+      </div>
+      <div class="belief-row">
+        <div class="belief-label">Pos. (3,5)</div>
+        <div class="belief-bar-wrap">
+          <div class="belief-bar" style="width:35%; background: linear-gradient(90deg, #2E5FA3, #5a9af5);">35%</div>
+        </div>
+        <div class="belief-pct">35%</div>
+      </div>
+      <div class="belief-row">
+        <div class="belief-label">Pos. (4,4)</div>
+        <div class="belief-bar-wrap">
+          <div class="belief-bar" style="width:20%; background: linear-gradient(90deg, #4a7fc8, #7ab0ff);">20%</div>
+        </div>
+        <div class="belief-pct">20%</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:1.1rem; color:var(--navy); margin: 24px 0 16px;">¿Cómo se reduce la incertidumbre?</h3>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-text">Estado inicial: robot puede estar en 3 posiciones distintas con diferentes probabilidades</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">Robot ejecuta acción: avanza un metro hacia adelante</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Sensor detecta: pared a la derecha a 0.5 metros</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text">Se eliminan todas las posiciones donde no debería haber pared derecha</div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-text">Solo queda 1 posición compatible → robot conoce su ubicación exacta ✓</div></div>
+    </div>
+    <div class="highlight">
+      "El robot no tiene GPS. Usa probabilidades para razonar sobre dónde podría estar. Cada acción y cada percepción del sensor reduce la incertidumbre hasta que el robot puede actuar con certeza."
+    </div>
+  </section>
+
+  <!-- COMPARACIÓN -->
+  <section class="section" id="comparacion">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <div>
+        <div class="section-title">Comparación de Estrategias</div>
+        <div class="section-desc">¿Por qué la misma técnica no sirve para todos los casos?</div>
+      </div>
+    </div>
+
+    <table class="compare-table">
+      <tr>
+        <th>Situación</th>
+        <th>Algoritmo</th>
+        <th>Tipo de espacio</th>
+        <th>Justificación</th>
+      </tr>
+      <tr>
+        <td>Optimizar rutas</td>
+        <td><span class="algo-badge">Temple Simulado</span></td>
+        <td>Discreto combinatorio</td>
+        <td>Escapa de máximos locales aceptando soluciones peores temporalmente</td>
+      </tr>
+      <tr>
+        <td>Ubicar puntos de recarga</td>
+        <td><span class="algo-badge">Gradiente</span></td>
+        <td>Continuo (coordenadas reales)</td>
+        <td>Opera directamente en coordenadas reales sin perder precisión</td>
+      </tr>
+      <tr>
+        <td>Robot con acciones inciertas</td>
+        <td><span class="algo-badge">Plan AND-OR</span></td>
+        <td>No determinista</td>
+        <td>Cubre todos los resultados posibles con planes ramificados</td>
+      </tr>
+      <tr>
+        <td>Robot con sensores limitados</td>
+        <td><span class="algo-badge">Estado de Creencia</span></td>
+        <td>Parcialmente observable</td>
+        <td>Razona con información incompleta usando probabilidades</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- CONCLUSIÓN -->
+  <section class="section" id="conclusion">
+    <div class="conclusion-box">
+      <h2>Conclusión Final</h2>
+      <p>La selección del algoritmo no depende únicamente del objetivo final, sino de la <strong>naturaleza del espacio de búsqueda</strong>: si es discreto o continuo, si las acciones son deterministas o no, y si el entorno es completamente observable o parcialmente observable.</p>
+      <p>Comprender estas diferencias es la habilidad más importante en Inteligencia Artificial. Aplicar el algoritmo equivocado, aunque sea sofisticado, lleva a soluciones incorrectas, ineficientes o peligrosas en sistemas críticos.</p>
+      <div class="conclusion-pills">
+        <span class="pill">🗺️ Discreto → Temple Simulado</span>
+        <span class="pill">📍 Continuo → Gradiente</span>
+        <span class="pill">🤖 No determinista → AND-OR</span>
+        <span class="pill">👁️ Obs. parcial → Creencias</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Jose Francisco Puma Potocino — Código: <span>164248</span> | Curso: <span>Inteligencia Artificial</span> | Docente: <span>Jisbaj Gamarra Salas</span> | UNSAAC — Cusco 2025</p>
+</footer>
+
+<script>
+  // Active nav on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(l => {
+      l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+
+</body>
+</html>
